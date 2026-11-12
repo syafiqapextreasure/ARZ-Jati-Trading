@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 
 interface ProjectGalleryProps {
   images: string[];
@@ -61,7 +61,7 @@ export function ProjectGallery({ images, coverImage, title, onOpenLightbox }: Pr
           }}
         >
           <img src={images[selected]} alt={`${title} — imej ${selected + 1}`} decoding="async"
-            className="h-full w-full object-contain" />
+            className="h-full w-full object-cover" />
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-lg border border-white/30 bg-black/80 px-3 py-2 text-sm text-white sm:bottom-5 sm:left-5">
             <Eye size={16} aria-hidden="true" /> Tekan untuk saiz penuh
           </span>
@@ -84,17 +84,9 @@ export function ProjectGallery({ images, coverImage, title, onOpenLightbox }: Pr
 
       {count > 1 && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p aria-live={rotating ? 'off' : 'polite'} className="text-sm tabular-nums text-neutral-300">
-              Imej {selected + 1} daripada {count}
-            </p>
-            <button type="button"
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-white/20 px-3 text-sm font-semibold text-white hover:bg-white/10"
-              onClick={() => setPlaying(value => !value)}>
-              {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-              {playing ? 'Jeda putaran automatik' : 'Mainkan putaran automatik'}
-            </button>
-          </div>
+          <p aria-live={rotating ? 'off' : 'polite'} className="text-sm tabular-nums text-neutral-300">
+            Imej {selected + 1} daripada {count}
+          </p>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-8">
             {images.map((image, index) => (
               <li key={`${image}-${index}`} className="min-w-0">
