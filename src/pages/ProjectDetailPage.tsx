@@ -1,4 +1,5 @@
 import {InternalLink} from '../components/InternalLink';
+import { ProjectGallery } from '../components/ProjectGallery';
 import React from 'react';
 import { PROJECTS } from '../data/projects';
 import {
@@ -6,10 +7,6 @@ import {
   MapPin,
   CheckCircle2,
   MessageCircle,
-  Eye,
-  Calendar,
-  Building,
-  Share2,
 } from 'lucide-react';
 
 interface ProjectDetailPageProps {
@@ -85,24 +82,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           )}
         </section>
 
-        {/* Featured Main Image with Lightbox Prompt */}
-        <div
-          className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-white/20 bg-neutral-900 shadow-2xl cursor-pointer group"
-          onClick={() => onOpenLightbox(project.gallery, 0, project.title)}
-        >
-          <img loading="lazy" decoding="async"
-            src={project.coverImage}
-            alt={project.title}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-between p-6">
-            <span className="text-sm text-neutral-200 bg-black/60 px-3 py-1.5 rounded-lg border border-white/20 backdrop-blur-sm flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              <span>Tekan untuk saiz penuh</span>
-            </span>
-          </div>
-        </div>
+        <ProjectGallery
+          key={project.slug}
+          images={project.gallery}
+          coverImage={project.coverImage}
+          title={project.title}
+          onOpenLightbox={onOpenLightbox}
+        />
 
         {/* Project Narrative & Scope Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
