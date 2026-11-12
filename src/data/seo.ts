@@ -21,7 +21,7 @@ const pageInfo:Record<string,[string,string]>={
  '/':['Bina Rumah Atas Tanah Sendiri Kelantan & Terengganu | ARZ Bina','ARZ Bina / ARZ Jati Trading: bina rumah atas tanah sendiri, ubah suai, cat dan kemasan di Kelantan serta pertanyaan projek Terengganu. Hubungi 014-819 6216.'],
  '/tentang-kami':['Tentang ARZ Bina | Kontraktor Rumah Wakaf Bharu, Kelantan','Kenali ARZ Jati Trading: pasukan, visi, misi dan perkhidmatan pembinaan rumah, pengubahsuaian serta kemasan dari Wakaf Bharu, Kelantan.'],
  '/perkhidmatan':['Bina Rumah, Ubah Suai & Kemasan Kelantan | ARZ Bina','Terokai perkhidmatan ARZ Bina: pembinaan rumah, ubah suai, kerja cat, jubin, kabinet, kerja tanah dan servis. Bincangkan skop projek anda.'],
- '/projek':['Portfolio Projek Rumah & Kemasan | ARZ Bina Kelantan','Lihat portfolio pembinaan rumah, kolam renang, kerja cat, epoxy, jubin dan gelanggang sukan ARZ Jati Trading.'],
+ '/projek':['Portfolio Projek Rumah & Kemasan | ARZ Bina Kelantan','Lihat portfolio ARZ Bina, daripada pembinaan dan pengubahsuaian rumah hingga reka bentuk dalaman, pemasangan awning dan visualisasi konsep 3D.'],
  '/hubungi-kami':['Hubungi ARZ Bina | Wakaf Bharu, Kelantan','Hubungi ARZ Bina di 014-819 6216. Lihat lokasi pejabat Kampung Pasir Pekan, Wakaf Bharu dan hantar pertanyaan projek Kelantan atau Terengganu.'],
  '/sewa-peralatan':['Sewa Peralatan Tapak Bina Kelantan | ARZ Bina','Pertanyaan sewaan peralatan tapak bina di Kelantan bersama ARZ Bina, Wakaf Bharu. Semak keperluan, tempoh, lokasi, kadar dan ketersediaan melalui WhatsApp.'],
  '/privasi':['Dasar Privasi | ARZ Bina','Dasar privasi dan komunikasi untuk pertanyaan projek melalui laman web ARZ Bina.'],

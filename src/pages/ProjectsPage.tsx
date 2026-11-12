@@ -1,316 +1,156 @@
-import React, { useState, useMemo } from 'react';
-import { PROJECTS, ProjectItem } from '../data/projects';
-import {
-  LayoutGrid,
-  List,
-  Search,
-  MapPin,
-  ExternalLink,
-  Eye,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Eye, LayoutGrid, List, MapPin, Search } from 'lucide-react';
+import { PROJECTS, type ProjectItem } from '../data/projects';
+import './projects.css';
 
 interface ProjectsPageProps {
-  onNavigate: (path: string) => void;
   onOpenLightbox: (images: string[], index: number, title: string) => void;
 }
 
-export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate, onOpenLightbox }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+const categories: { id: 'all' | ProjectItem['category']; label: string }[] = [
+  { id: 'all', label: 'Semua' },
+  { id: 'pengubahsuaian', label: 'Pengubahsuaian' },
+  { id: 'dalaman', label: 'Dalaman' },
+  { id: 'awning', label: 'Awning' },
+  { id: 'reka-bentuk', label: 'Reka Bentuk' },
+  { id: 'pembinaan', label: 'Pembinaan' },
+  { id: 'pengecatan', label: 'Pengecatan & Epoxy' },
+  { id: 'lantai', label: 'Jubin & Lantai' },
+  { id: 'landskap', label: 'Landskap & Tapak' },
+  { id: 'servis', label: 'Servis' },
+];
+
+const featured = PROJECTS.find(project => project.slug === 'pengubahsuaian-madrasah-pusat-tahfiz');
+
+export function ProjectsPage({ onOpenLightbox }: ProjectsPageProps) {
+  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]['id']>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchQuery, setSearchQuery] = useState('');
-
-  const categories = [
-    { id: 'all', label: 'Semua Projek' },
-    { id: 'pembinaan', label: 'Pembinaan Bangunan' },
-    { id: 'pengubahsuaian', label: 'Pengubahsuaian' },
-    { id: 'pengecatan', label: 'Pengecatan & Epoxy' },
-    { id: 'lantai', label: 'Kemasan Jubin & Lantai' },
-    { id: 'landskap', label: 'Landskap & Tapak' },
-    { id: 'servis', label: 'Servis & Penyelenggaraan' },
-    { id: 'reka-bentuk', label: 'Konsep Reka Bentuk' },
-  ];
-
-  const filteredProjects = useMemo(() => {
-    return PROJECTS.filter((proj) => {
-      const matchesCategory = activeCategory === 'all' || proj.category === activeCategory;
-      const matchesSearch =
-        proj.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.shortSummary.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, searchQuery]);
+  const query = searchQuery.trim().toLowerCase();
+  const filteredProjects = PROJECTS.filter(project => {
+    const matchesCategory = activeCategory === 'all' || project.category === activeCategory;
+    const searchable = [project.title, project.categoryLabel, project.location, project.shortSummary];
+    return matchesCategory && searchable.some(value => value.toLowerCase().includes(query));
+  });
 
   return (
-    <div className="w-full text-neutral-100 py-12 sm:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-        
-        {/* Header Hero */}
-        <section className="space-y-6 max-w-4xl">
-          <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold tracking-widest uppercase text-neutral-400">
-            <span className="w-6 h-[2px] bg-neutral-400 inline-block" />
-            <span>PORTFOLIO PROJEK</span>
+    <div className="projects-page">
+      <div className="projects-container">
+        <section className="projects-hero" aria-labelledby="portfolio-heading">
+          <div className="projects-intro">
+            <p className="projects-kicker">Hasil kerja kami</p>
+            <h1 id="portfolio-heading">Portfolio Projek</h1>
+            <p className="projects-lead">
+              Terokai hasil kerja ARZ Bina dalam pembinaan, pengubahsuaian, reka bentuk dalaman dan pemasangan awning.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] text-balance">
-            Rekod Projek & Portfolio Kerja ARZ Jati Trading
-          </h1>
-          <p className="text-xl sm:text-[22px] text-neutral-300 leading-relaxed max-w-3xl">
-            Koleksi kerja pembinaan rumah, kerja cat korporat, lantai epoxy, gelanggang sukan dan kerja sivil.
-          </p>
+          {featured && (
+            <>
+              <div className="projects-hero-image">
+                <img
+                  src={featured.coverImage}
+                  alt="Kerja pengubahsuaian madrasah dengan perancah dan bukaan gerbang"
+                  width={1080}
+                  height={810}
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="projects-feature">
+                <p className="projects-kicker">Projek pilihan</p>
+                <h2>{featured.title}</h2>
+                <a className="projects-button projects-feature-link" href={`/projek/${featured.slug}`}
+                  aria-label={`Lihat projek ${featured.title}`}>
+                  Lihat Projek <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+            </>
+          )}
         </section>
 
-        {/* Filter Bar & Controls */}
-        <section className="p-6 rounded-2xl pearl-glass border border-white/15 space-y-6">
-          
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-            
-            {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+        <section className="projects-index" aria-labelledby="projects-index-heading">
+          <div className="projects-toolbar">
+            <h2 id="projects-index-heading">Terokai Projek</h2>
+            <div className="projects-search">
+              <Search size={20} aria-hidden="true" />
               <input
-                type="text"
+                type="search"
+                aria-label="Cari projek"
+                placeholder="Cari projek…"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari mengikut tajuk, lokasi cth. Tunjung, Pasir Mas..."
-                className="w-full min-h-[48px] pl-11 pr-4 rounded-xl bg-black/60 border border-white/20 text-white placeholder-neutral-500 focus-visible:ring-2 focus-visible:ring-white text-base"
+                onChange={event => setSearchQuery(event.target.value)}
               />
             </div>
-
-            {/* View Mode Toggle */}
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="text-sm text-neutral-400 mr-2 hidden sm:block">Paparan:</div>
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`min-h-[48px] px-4 rounded-xl flex items-center gap-2 text-sm font-semibold transition-colors cursor-pointer ${
-                  viewMode === 'grid'
-                    ? 'bg-white text-neutral-950'
-                    : 'pearl-glass text-neutral-300 hover:text-white'
-                }`}
-                aria-label="Tukar ke paparan Grid Kad"
-              >
-                <LayoutGrid className="w-4 h-4" />
-                <span>Kad</span>
+          </div>
+          <div className="projects-filters" role="group" aria-label="Kategori projek">
+            {categories.map(category => (
+              <button className="projects-button" type="button" key={category.id}
+                aria-pressed={activeCategory === category.id}
+                onClick={() => setActiveCategory(category.id)}>
+                {category.label}
               </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('list')}
-                className={`min-h-[48px] px-4 rounded-xl flex items-center gap-2 text-sm font-semibold transition-colors cursor-pointer ${
-                  viewMode === 'list'
-                    ? 'bg-white text-neutral-950'
-                    : 'pearl-glass text-neutral-300 hover:text-white'
-                }`}
-                aria-label="Tukar ke paparan Senarai Terperinci"
-              >
-                <List className="w-4 h-4" />
-                <span>Senarai</span>
+            ))}
+          </div>
+          <div className="projects-results">
+            <p role="status">{filteredProjects.length} projek</p>
+            <div className="projects-view" role="group" aria-label="Paparan projek">
+              <button className="projects-button" type="button" aria-pressed={viewMode === 'grid'}
+                onClick={() => setViewMode('grid')}>
+                <LayoutGrid size={16} aria-hidden="true" /> Kad
+              </button>
+              <button className="projects-button" type="button" aria-pressed={viewMode === 'list'}
+                onClick={() => setViewMode('list')}>
+                <List size={17} aria-hidden="true" /> Senarai
               </button>
             </div>
-
           </div>
-
-          {/* Category Filter Buttons */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none pt-2 border-t border-white/10">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-white text-neutral-950 shadow-md'
-                    : 'bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 border border-white/10'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-        </section>
-
-        {/* Results Count & Filter Notice */}
-        <div className="flex items-center justify-between text-base text-neutral-400 px-1">
-          <div>
-            Menunjukkan <span className="font-semibold text-white">{filteredProjects.length}</span> projek
-            {activeCategory !== 'all' && ` dalam kategori ${categories.find((c) => c.id === activeCategory)?.label}`}
-          </div>
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="text-white hover:underline text-sm cursor-pointer"
-            >
-              Kosongkan carian
-            </button>
-          )}
-        </div>
-
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <div className="p-16 rounded-3xl pearl-glass border border-white/15 text-center space-y-4">
-            <h3 className="text-2xl font-bold text-white">Tiada Projek Dijumpai</h3>
-            <p className="text-neutral-400 text-lg max-w-md mx-auto">
-              Tiada rekod projek yang memadankan carian atau kategori yang dipilih.
-            </p>
-            <button
-              onClick={() => {
+          {filteredProjects.length === 0 ? (
+            <div className="projects-empty">
+              <h3>Tiada projek dijumpai</h3>
+              <p>Cuba kata kunci lain atau set semula penapis.</p>
+              <button className="projects-button" type="button" onClick={() => {
                 setActiveCategory('all');
                 setSearchQuery('');
-              }}
-              className="min-h-[48px] px-6 py-2.5 rounded-xl bg-white text-neutral-950 font-bold hover:bg-neutral-200 transition-colors"
-            >
-              Set Semula Penapis
-            </button>
-          </div>
-        )}
-
-        {/* ======================================================== */}
-        {/* GRID VIEW */}
-        {/* ======================================================== */}
-        {viewMode === 'grid' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((proj) => (
-              <div
-                key={proj.id}
-                className="group rounded-3xl pearl-glass-card overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  {/* Image with Direct Lightbox Trigger */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-                    <img
-                      src={proj.coverImage}
-                      alt={proj.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-
-                    {/* Render Concept Label per brief */}
-                    {proj.isRenderConcept && (
-                      <div className="absolute top-3 left-3 px-3 py-1 rounded-md bg-neutral-900/90 text-neutral-200 text-xs font-semibold border border-white/20">
-                        Visualisasi Reka Bentuk (Konsep)
-                      </div>
-                    )}
-
-                    {/* Quick Lightbox Action Button */}
-                    <button
-                      type="button"
-                      onClick={() => onOpenLightbox(proj.gallery, 0, proj.title)}
-                      className="absolute bottom-3 right-3 p-2.5 rounded-full bg-black/70 hover:bg-black text-white border border-white/20 transition-all opacity-90 hover:opacity-100 cursor-pointer"
-                      aria-label={`Papar foto penuh ${proj.title}`}
-                      title="Papar imej penuh"
-                    >
-                      <Eye className="w-4 h-4" />
+              }}>Set Semula Penapis</button>
+            </div>
+          ) : (
+            <div className={`projects-cards projects-cards--${viewMode}`}>
+              {filteredProjects.map(project => (
+                <article className="projects-card" key={project.id}>
+                  <div className="projects-card-image">
+                    <img src={project.coverImage} alt={project.title} loading="lazy" decoding="async" />
+                    {project.isRenderConcept && <span className="projects-concept">Konsep 3D</span>}
+                    <button className="projects-photo-button" type="button"
+                      aria-label={`Buka galeri ${project.title}`}
+                      onClick={() => onOpenLightbox(project.gallery, 0, project.title)}>
+                      <Eye size={19} aria-hidden="true" />
                     </button>
                   </div>
-
-                  {/* Card Content */}
-                  <div className="p-6 sm:p-7 space-y-3">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-neutral-400 font-semibold">
-                      <span>{proj.categoryLabel}</span>
-                      <span>·</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>{proj.location}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-white group-hover:text-neutral-200 transition-colors leading-snug">
-                      {proj.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-neutral-300 leading-relaxed line-clamp-3">
-                      {proj.shortSummary}
+                  <div className="projects-card-body">
+                    <p className="projects-meta">
+                      <span>{project.categoryLabel}</span>
+                      {project.location && <span><MapPin size={14} aria-hidden="true" /> {project.location}</span>}
                     </p>
-                  </div>
-                </div>
-
-                {/* Card Footer Actions */}
-                <div className="p-6 sm:p-7 pt-0 border-t border-white/10 mt-2 flex items-center justify-between">
-                  <a href={`/projek/${proj.slug}`}
-                    className="text-white hover:underline text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Perincian Skop</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* ======================================================== */}
-        {/* LIST VIEW */}
-        {/* ======================================================== */}
-        {viewMode === 'list' && (
-          <div className="space-y-6">
-            {filteredProjects.map((proj) => (
-              <div
-                key={proj.id}
-                className="p-6 sm:p-8 rounded-3xl pearl-glass border border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 hover:border-white/30 transition-all"
-              >
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 flex-1">
-                  <div
-                    className="w-full sm:w-44 aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-900 border border-white/15 shrink-0 relative cursor-pointer"
-                    onClick={() => onOpenLightbox(proj.gallery, 0, proj.title)}
-                  >
-                    <img
-                      src={proj.coverImage}
-                      alt={proj.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                      <Eye className="w-6 h-6 text-white" />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 flex-1">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-neutral-400 font-semibold">
-                      <span>{proj.categoryLabel}</span>
-                      <span>·</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>{proj.location}</span>
-                      </span>
-                      {proj.isRenderConcept && (
-                        <span className="px-2 py-0.5 rounded bg-white/10 text-white font-normal">
-                          Visualisasi
-                        </span>
+                    <h3>{project.title}</h3>
+                    <p className="projects-description">{project.shortSummary}</p>
+                    <div className="projects-card-actions">
+                      <a className="projects-detail-link" href={`/projek/${project.slug}`}
+                        aria-label={`Lihat projek ${project.title}`}>
+                        Lihat Projek <span><ArrowRight size={16} aria-hidden="true" /></span>
+                      </a>
+                      {viewMode === 'list' && (
+                        <a className="projects-button" target="_blank" rel="noopener noreferrer"
+                          href={`https://wa.me/60148196216?text=${encodeURIComponent(`Salam ARZ Jati Trading, saya berminat dengan projek '${project.title}'.`)}`}>
+                          Tanya WhatsApp
+                        </a>
                       )}
                     </div>
-                    <h3 className="text-2xl font-bold text-white">{proj.title}</h3>
-                    <p className="text-neutral-300 text-base max-w-2xl leading-relaxed">
-                      {proj.shortSummary}
-                    </p>
                   </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
-                  <a href={`/projek/${proj.slug}`}
-                    className="min-h-[48px] px-5 py-2.5 rounded-xl pearl-glass border border-white/20 text-white font-semibold hover:bg-white/15 transition-colors text-center cursor-pointer"
-                  >
-                    Perincian Skop
-                  </a>
-                  <a
-                    href={`https://wa.me/60148196216?text=${encodeURIComponent(
-                      `Salam ARZ Jati Trading, saya berminat dengan projek '${proj.title}'.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[48px] px-6 py-2.5 rounded-xl bg-white text-neutral-950 font-bold hover:bg-neutral-200 transition-colors text-center inline-flex items-center justify-center gap-2"
-                  >
-                    <span>Tanya WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );
-};
+}

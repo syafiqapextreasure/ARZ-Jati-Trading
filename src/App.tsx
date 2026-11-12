@@ -72,7 +72,7 @@ export default function App({initialPath}:{initialPath?:string}={}) {
       return <ServicesPage onNavigate={navigate} />;
     }
     if (currentPath === '/projek') {
-      return <ProjectsPage onNavigate={navigate} onOpenLightbox={openLightbox} />;
+      return <ProjectsPage onOpenLightbox={openLightbox} />;
     }
     if (currentPath.startsWith('/projek/')) {
       const slug = currentPath.replace('/projek/', '');

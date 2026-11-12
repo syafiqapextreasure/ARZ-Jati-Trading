@@ -61,11 +61,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             <span className="px-3 py-1 rounded-md bg-white/10 text-white">
               {project.categoryLabel}
             </span>
-            <span>·</span>
-            <span className="flex items-center gap-1.5 text-neutral-300">
-              <MapPin className="w-4 h-4" />
-              <span>{project.location}</span>
-            </span>
+            {project.location && (
+              <>
+                <span>·</span>
+                <span className="flex items-center gap-1.5 text-neutral-300">
+                  <MapPin className="w-4 h-4" />
+                  <span>{project.location}</span>
+                </span>
+              </>
+            )}
             <span>·</span>
             <span className="text-neutral-400">{project.clientOrLocationType}</span>
           </div>
@@ -76,7 +80,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
           {project.isRenderConcept && (
             <div className="p-4 rounded-xl bg-neutral-900 border border-white/20 text-neutral-300 text-sm">
-              ℹ️ <strong>Nota Ketelusan:</strong> Foto ini merupakan visualisasi reka bentuk konsep 3D (ilustrasi perancangan seni bina) bagi memvisualisasikan susun atur dan pilihan warna sebelum fasa pembinaan.
+              <strong>Konsep 3D.</strong> Visualisasi ini menunjukkan cadangan rupa dan susun atur luaran rumah untuk perbincangan reka bentuk.
             </div>
           )}
         </section>
@@ -117,7 +121,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             {/* Scope of Work */}
             <div className="p-8 rounded-3xl pearl-glass border border-white/15 space-y-6">
               <h3 className="text-2xl font-bold text-white">
-                Skop Kerja Dilaksanakan
+                {project.isRenderConcept ? 'Skop Visualisasi' : 'Skop Kerja'}
               </h3>
               <ul className="space-y-3.5">
                 {project.scopeOfWork.map((scope, idx) => (
@@ -138,10 +142,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </h3>
 
               <div className="space-y-4 text-base text-neutral-300 divide-y divide-white/10">
-                <div className="pt-2">
-                  <div className="text-xs uppercase text-neutral-400 font-semibold">Lokasi</div>
-                  <div className="text-white font-medium mt-0.5">{project.location}</div>
-                </div>
+                {project.location && (
+                  <div className="pt-2">
+                    <div className="text-xs uppercase text-neutral-400 font-semibold">Lokasi</div>
+                    <div className="text-white font-medium mt-0.5">{project.location}</div>
+                  </div>
+                )}
                 <div className="pt-3">
                   <div className="text-xs uppercase text-neutral-400 font-semibold">Kategori</div>
                   <div className="text-white font-medium mt-0.5">{project.categoryLabel}</div>
@@ -151,7 +157,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   <div className="text-white font-medium mt-0.5">{project.clientOrLocationType}</div>
                 </div>
                 <div className="pt-3">
-                  <div className="text-xs uppercase text-neutral-400 font-semibold">Kontraktor Bertanggungjawab</div>
+                  <div className="text-xs uppercase text-neutral-400 font-semibold">
+                    {project.isRenderConcept ? 'Portfolio Reka Bentuk' : 'Kontraktor Bertanggungjawab'}
+                  </div>
                   <div className="text-white font-medium mt-0.5">ARZ JATI TRADING (KT0244929-D)</div>
                 </div>
               </div>
