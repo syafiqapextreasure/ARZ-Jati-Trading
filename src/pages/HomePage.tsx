@@ -246,6 +246,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenLightbox }
               <div className="aspect-[4/3] overflow-hidden bg-neutral-900 relative">
                 <img loading="lazy" decoding="async"
                   src={IMAGES.featuredHouse}
+                  srcSet={`${IMAGES.featuredHouseSmall} 640w, ${IMAGES.featuredHouseMedium} 960w, ${IMAGES.featuredHouse} 1200w`}
+                  sizes="(min-width: 1280px) 390px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 32px)"
                   alt="Visual rumah kediaman dengan kolam renang"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -520,9 +522,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenLightbox }
 
               {/* Fast Direct WhatsApp Trigger */}
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
-                <h4 className="text-lg font-bold text-white">
+                <h3 className="home-contact-prompt text-lg font-bold text-white">
                   Ingin maklum balas segera?
-                </h4>
+                </h3>
                 <p className="text-sm text-neutral-300 leading-relaxed">
                   Hubungi kami secara terus di WhatsApp. Anda boleh menghantar pelan atau gambar tapak secara langsung.
                 </p>
@@ -551,7 +553,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenLightbox }
                 </h3>
 
                 {formError && (
-                  <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-700 text-neutral-200 text-sm">
+                  <div role="alert" className="p-4 rounded-xl bg-neutral-900 border border-neutral-700 text-neutral-200 text-sm">
                     {formError}
                   </div>
                 )}

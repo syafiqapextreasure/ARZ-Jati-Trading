@@ -165,7 +165,7 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} onChange={()=>setHandoffOpen(false)} className="space-y-6">
             
             {/* Equipment name */}
             <div className="space-y-2">
@@ -175,6 +175,8 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
               <input
                 id="rental-equip"
                 type="text"
+                aria-invalid={Boolean(errors.equipment)}
+                aria-describedby={errors.equipment ? 'rental-equip-error' : undefined}
                 value={form.equipment}
                 onChange={(e) => setForm({ ...form, equipment: e.target.value })}
                 placeholder="Nyatakan nama peralatan atau terangkan kerja tapak anda"
@@ -183,7 +185,7 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                 }`}
               />
               {errors.equipment && (
-                <p className="text-sm text-red-400 flex items-center gap-1.5 mt-1">
+                <p id="rental-equip-error" role="alert" className="text-sm text-red-400 flex items-center gap-1.5 mt-1">
                   <AlertCircle className="w-4 h-4" />
                   <span>{errors.equipment}</span>
                 </p>
@@ -200,6 +202,8 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                 <input
                   id="rental-qty"
                   type="number"
+                  aria-invalid={Boolean(errors.quantity)}
+                  aria-describedby={errors.quantity ? 'rental-qty-error' : undefined}
                   min="1"
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: parseInt(e.target.value) || 1 })}
@@ -208,7 +212,7 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                   }`}
                 />
                 {errors.quantity && (
-                  <p className="text-sm text-red-400 flex items-center gap-1 mt-1">
+                  <p id="rental-qty-error" role="alert" className="text-sm text-red-400 flex items-center gap-1 mt-1">
                     <AlertCircle className="w-4 h-4" />
                     <span>{errors.quantity}</span>
                   </p>
@@ -237,6 +241,8 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                 <input
                   id="rental-end"
                   type="date"
+                  aria-invalid={Boolean(errors.endDate)}
+                  aria-describedby={errors.endDate ? 'rental-end-error' : undefined}
                   value={form.endDate}
                   onChange={(e) => setForm({ ...form, endDate: e.target.value })}
                   className={`w-full min-h-[48px] px-4 py-3 rounded-xl bg-black/60 border text-white focus-visible:ring-2 focus-visible:ring-white transition-all text-base [color-scheme:dark] ${
@@ -244,7 +250,7 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                   }`}
                 />
                 {errors.endDate && (
-                  <p className="text-sm text-red-400 flex items-center gap-1 mt-1">
+                  <p id="rental-end-error" role="alert" className="text-sm text-red-400 flex items-center gap-1 mt-1">
                     <AlertCircle className="w-4 h-4" />
                     <span>{errors.endDate}</span>
                   </p>
@@ -261,6 +267,8 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
               <input
                 id="rental-loc"
                 type="text"
+                aria-invalid={Boolean(errors.siteLocation)}
+                aria-describedby={errors.siteLocation ? 'rental-loc-error' : undefined}
                 value={form.siteLocation}
                 onChange={(e) => setForm({ ...form, siteLocation: e.target.value })}
                 placeholder="cth. Pasir Mas, Kota Bharu, Wakaf Bharu..."
@@ -269,7 +277,7 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                 }`}
               />
               {errors.siteLocation && (
-                <p className="text-sm text-red-400 flex items-center gap-1 mt-1">
+                <p id="rental-loc-error" role="alert" className="text-sm text-red-400 flex items-center gap-1 mt-1">
                   <AlertCircle className="w-4 h-4" />
                   <span>{errors.siteLocation}</span>
                 </p>
@@ -321,6 +329,12 @@ export const RentalPage: React.FC<RentalPageProps> = ({ onNavigate }) => {
                   <span>{copySuccess ? 'Mesej Disalin!' : 'Salin Mesej'}</span>
                 </button>
               </div>
+              {handoffOpen && lastGeneratedUrl && (
+                <div role="status" className="rounded-xl border border-white/20 p-4 text-sm text-neutral-200">
+                  <p>Mesej pertanyaan telah disediakan. Jika WhatsApp tidak dibuka, gunakan pautan ini atau salin mesej. Pertanyaan belum dihantar.</p>
+                  <a href={lastGeneratedUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">Buka WhatsApp untuk semak mesej</a>
+                </div>
+              )}
             </div>
 
           </form>

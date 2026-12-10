@@ -43,7 +43,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               <Wrench className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white">Perlukan Sewaan Peralatan Tapak?</h3>
+              <h2 className="text-xl font-bold text-white">Perlukan Sewaan Peralatan Tapak?</h2>
               <p className="text-sm text-neutral-300">
                 Hubungi kami untuk maklumat peralatan, tempoh sewaan dan ketersediaan.
               </p>
@@ -92,9 +92,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
 
                 {/* Scope of Features */}
                 <div className="space-y-3 pt-2">
-                  <h4 className="text-sm uppercase tracking-wider text-neutral-400 font-bold">
+                  <h3 className="text-sm uppercase tracking-wider text-neutral-400 font-bold">
                     Skop Pelaksanaan Tapak:
-                  </h4>
+                  </h3>
                   <ul className="space-y-2.5">
                     {activeService.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-base text-neutral-200">

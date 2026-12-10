@@ -1,0 +1,13 @@
+ARZ Bina focused audit fixes — 10 December 2026
+
+Contact: reject whitespace-only required values before preparing a WhatsApp draft; use native field validation and clear it when editing. Drafts are still reviewed and sent by the visitor in WhatsApp.
+Gallery: focus the close control, contain Tab/Shift+Tab, retain arrow/Escape controls, and restore the triggering control and prior scroll state. The removed autoplay button stays removed.
+Rental: announce validation errors and associate them with their fields; show the prepared-message link and unsent status after handoff so a blocked external app is recoverable.
+SEO/accessibility: correct skipped heading levels on home/services, keep the existing typography, and use an actual link for the homepage portfolio CTA.
+Performance: add a same-composition AVIF hero (102,801 bytes versus 221,308-byte WebP fallback) and responsive WebP versions of the pool-house card (640/960/1200 widths). No image generation or content replacement.
+
+Validation: production prerender/SEO/Worker checks, TypeScript, and analytics route checks (27 direct routes, 27 SPA transitions, 135 WhatsApp placement cases). Chrome preview checks confirmed whitespace rejection, valid encoded contact draft, rental error messages, an unsent rental fallback with quantity/location/notes preserved, and keyboard cycling in the lightbox. No test messages sent.
+
+Initial public crawl: 26 sitemap URLs all 200/self-canonical, unique metadata, no missing image alt attributes or failed image requests; 78 HTTP/www variants permanently redirect to the matching canonical URL; unknown URL returns 404. Search Console has 23 indexed URLs and three newly discovered project URLs pending crawling (report updated 7 December). Rental URL inspection confirms indexed and HTTPS. Pending indexing is not a robots block; Google's live test can fetch the new interior-design page.
+
+GA4 account: correct stream G-DE53KLHRLH and existing Search Console link verified through signed-in Chrome. Enhanced measurement is off. whatsapp_click was already collected and was marked as a key event on 10 December. This is contact intent, not a delivered enquiry or revenue; no value added.

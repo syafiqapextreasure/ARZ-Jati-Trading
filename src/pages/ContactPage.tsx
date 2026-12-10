@@ -8,8 +8,18 @@ export const ContactPage = () => {
   const mapQuery=encodeURIComponent('ARZ Bina PT2907 Desa SBJ Putra Pasir Pekan Wakaf Bharu Kelantan');
   const submit=(event:React.FormEvent<HTMLFormElement>)=>{
     event.preventDefault();
+    setPrepared('');
+    for (const [name, message] of [['name','Sila masukkan nama penuh anda.'],['phone','Sila masukkan nombor telefon anda.'],['message','Sila masukkan mesej pertanyaan anda.']]) {
+      const field=event.currentTarget.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+      if (!field.value.trim()) {
+        field.setCustomValidity(message);
+        field.reportValidity();
+        return;
+      }
+    }
     const data=new FormData(event.currentTarget);
-    const text=['Salam ARZ Jati Trading,',`Nama: ${String(data.get('name')).trim()}`,`Telefon: ${String(data.get('phone')).trim()}`,data.get('email')?`E-mel: ${data.get('email')}`:'',`Perkara: ${data.get('subject')}`,`Mesej: ${String(data.get('message')).trim()}`].filter(Boolean).join('\n');
+    const email=String(data.get('email') || '').trim();
+    const text=['Salam ARZ Jati Trading,',`Nama: ${String(data.get('name')).trim()}`,`Telefon: ${String(data.get('phone')).trim()}`,email?`E-mel: ${email}`:'',`Perkara: ${data.get('subject')}`,`Mesej: ${String(data.get('message')).trim()}`].filter(Boolean).join('\n');
     setPrepared(`${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`);
   };
   return <div className="light-section contact-page">
@@ -20,7 +30,11 @@ export const ContactPage = () => {
       <div className="contact-map"><iframe title="Lokasi ARZ Bina di Google Maps" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
       <div className="contact-columns">
         <section><h2>Ada Soalan?</h2><p>Isi borang di bawah untuk menyediakan pertanyaan anda melalui WhatsApp.</p>
-          <form onSubmit={submit} onChange={()=>setPrepared('')} className="contact-form">
+          <form onSubmit={submit} onChange={event=>{
+            setPrepared('');
+            const field=event.target;
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('');
+          }} className="contact-form">
             <label htmlFor="contact-name">Nama penuh *</label><input id="contact-name" name="name" autoComplete="name" required maxLength={120}/>
             <label htmlFor="contact-phone">Nombor telefon *</label><input id="contact-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30}/>
             <label htmlFor="contact-email">E-mel</label><input id="contact-email" name="email" type="email" autoComplete="email" maxLength={160}/>

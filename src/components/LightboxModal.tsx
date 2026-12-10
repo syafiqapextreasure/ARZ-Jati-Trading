@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface LightboxModalProps {
@@ -20,6 +20,21 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   title,
   caption,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || images.length === 0) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (trigger?.isConnected) trigger.focus();
+    };
+  }, [isOpen, images.length]);
+
   const handlePrev = useCallback(() => {
     if (images.length <= 1) return;
     onIndexChange((currentIndex - 1 + images.length) % images.length);
@@ -35,20 +50,32 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+      } else if (e.key === 'Tab') {
+        const controls = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (!dialogRef.current?.contains(document.activeElement) ||
+            (e.shiftKey && document.activeElement === first) ||
+            (!e.shiftKey && document.activeElement === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
       } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         handlePrev();
       } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
         handleNext();
       }
     }
 
     window.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
     };
   }, [isOpen, handlePrev, handleNext, onClose]);
 
@@ -56,6 +83,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Papar Imej Bersaiz Penuh"
@@ -78,6 +106,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             )}
           </div>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus-visible:ring-2 focus-visible:ring-white"

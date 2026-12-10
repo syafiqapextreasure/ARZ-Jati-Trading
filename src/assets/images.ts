@@ -3,6 +3,9 @@ import featuredFloor from './enhanced/featured-floor.webp';
 import featuredCourt from './enhanced/featured-court.webp';
 // Vite imports: missing files fail the build instead of becoming broken production URLs.
 import heroBungalow from './enhanced/hero-design.webp';
+import heroBungalowAvif from './enhanced/hero-design.avif';
+import featuredHouseSmall from './enhanced/featured-pool-house-640.webp';
+import featuredHouseMedium from './enhanced/featured-pool-house-960.webp';
 import serviceBinaRumah from './enhanced/construction.webp';
 import serviceUbahSuai from './enhanced/renovation.webp';
 import serviceCatKemasan from './enhanced/painting.webp';
@@ -16,4 +19,4 @@ import projectSportsCourt from './portfolio/page-27-image-02.webp';
 import projectPerodua from './portfolio/page-22-image-02.webp';
 import projectWismaAudit from './portfolio/page-20-image-02.webp';
 import projectVillaPool from './portfolio/page-13-image-01.webp';
-export const IMAGES = { featuredHouse, featuredFloor, featuredCourt, heroBungalow, serviceBinaRumah, serviceUbahSuai, serviceCatKemasan, projectTilingFlooring, equipmentRental, serviceMaintenance, serviceDesign, originalHouse, originalFloor, projectSportsCourt, projectPerodua, projectWismaAudit, projectVillaPool } as const;
+export const IMAGES = { featuredHouse, featuredHouseSmall, featuredHouseMedium, featuredFloor, featuredCourt, heroBungalow, heroBungalowAvif, serviceBinaRumah, serviceUbahSuai, serviceCatKemasan, projectTilingFlooring, equipmentRental, serviceMaintenance, serviceDesign, originalHouse, originalFloor, projectSportsCourt, projectPerodua, projectWismaAudit, projectVillaPool } as const;
